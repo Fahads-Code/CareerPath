@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Spinner, PageLoader } from '../components/Loader'
 import './Profile.css'
+import { API_URL, UPLOADS_URL } from '../config'
 
 function Profile() {
   const navigate = useNavigate()
@@ -29,7 +30,7 @@ function Profile() {
 
   const fetchProfile = async (token) => {
     try {
-      const res = await fetch('http://localhost:5000/api/profile', {
+      const res = await fetch(`${API_URL}/profile`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (!res.ok) throw new Error('Failed to fetch profile')
@@ -52,7 +53,7 @@ function Profile() {
     setMessage('')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://localhost:5000/api/profile', {
+      const res = await fetch(`${API_URL}/profile`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -79,7 +80,7 @@ function Profile() {
 
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://localhost:5000/api/profile/resume', {
+      const res = await fetch(`${API_URL}/profile/resume`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData
@@ -303,7 +304,7 @@ function Profile() {
             </div>
             <div className="resume-upload">
               {resume ? (
-                <a className="resume-info resume-link" href={`http://localhost:5000/uploads/${resume}`} target="_blank" rel="noopener noreferrer">
+                <a className="resume-info resume-link" href={`${UPLOADS_URL}/${resume}`} target="_blank" rel="noopener noreferrer">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                     <polyline points="14 2 14 8 20 8"/>

@@ -20,8 +20,10 @@ const feedbackRoutes = require('./routes/feedback')
 const app = express()
 
 const uploadsDir = path.join(__dirname, 'uploads')
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir)
+try {
+  fs.mkdirSync(uploadsDir, { recursive: true })
+} catch (err) {
+  console.error('Could not create uploads dir:', err.message)
 }
 
 app.use(cors())
@@ -49,6 +51,10 @@ app.get('/', (req, res) => {
 })
 
 const PORT = process.env.PORT || 5000
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`)
-})
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`)
+  })
+}
+
+module.exports = app

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Spinner } from '../components/Loader'
 import './Auth.css'
+import { API_URL } from '../config'
 
 function ResetPassword() {
   const navigate = useNavigate()
@@ -22,7 +23,7 @@ function ResetPassword() {
     setError('')
 
     try {
-      const res = await fetch('http://localhost:5000/api/password/verify-otp', {
+      const res = await fetch(`${API_URL}/password/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp })
@@ -61,7 +62,7 @@ function ResetPassword() {
     setLoading(true)
 
     try {
-      const res = await fetch('http://localhost:5000/api/password/reset', {
+      const res = await fetch(`${API_URL}/password/reset`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp, newPassword })

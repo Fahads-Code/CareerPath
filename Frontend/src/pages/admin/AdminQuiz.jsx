@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Spinner } from '../../components/Loader'
-
-const API = 'http://localhost:5000/api'
+import { API_URL as API } from '../../config'
 
 export default function AdminQuiz() {
   const [attempts, setAttempts] = useState([])

@@ -2,8 +2,8 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { useNavigate, Link, useLocation } from 'react-router-dom'
 import { PageLoader } from '../components/Loader'
 import './Resources.css'
+import { API_URL as API } from '../config'
 
-const API = 'http://localhost:5000/api'
 const TYPES = ['all', 'video', 'podcast', 'explainer']
 const CATEGORIES = ['All', 'Technology', 'Healthcare', 'Business', 'Creative', 'Education', 'Engineering', 'Science', 'Social Services']
 const typeLabels = { all: 'All', video: 'Videos', podcast: 'Podcasts', explainer: 'Explainers' }

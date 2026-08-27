@@ -2,8 +2,8 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Spinner, PageLoader } from '../components/Loader'
 import './Quiz.css'
+import { API_URL as API } from '../config'
 
-const API = 'http://localhost:5000/api'
 const dimensionLabels = {
   technical: 'Technical', creative: 'Creative', social: 'Social',
   business: 'Business', research: 'Research', practical: 'Practical'

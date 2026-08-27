@@ -1,14 +1,26 @@
 const express = require('express')
 const multer = require('multer')
 const path = require('path')
+const fs = require('fs')
+const os = require('os')
 const jwt = require('jsonwebtoken')
 const User = require('../models/User')
 
 const router = express.Router()
 
+const isServerless = process.env.VERCEL === '1'
+const uploadsDir = isServerless
+  ? path.join(os.tmpdir(), 'uploads')
+  : path.join(__dirname, '../uploads')
+try {
+  fs.mkdirSync(uploadsDir, { recursive: true })
+} catch (err) {
+  console.error('Could not create uploads dir:', err.message)
+}
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, '../uploads'))
+    cb(null, uploadsDir)
   },
   filename: (req, file, cb) => {
     cb(null, req.userId + '-' + Date.now() + path.extname(file.originalname))

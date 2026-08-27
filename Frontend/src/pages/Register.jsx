@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Spinner } from '../components/Loader'
 import './Auth.css'
+import { API_URL } from '../config'
 
 function Register() {
   const navigate = useNavigate()
@@ -37,7 +38,7 @@ function Register() {
     setLoading(true)
 
     try {
-      const res = await fetch('http://localhost:5000/api/auth/register', {
+      const res = await fetch(`${API_URL}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

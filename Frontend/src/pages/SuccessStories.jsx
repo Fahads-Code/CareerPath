@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { PageLoader } from '../components/Loader'
 import './SuccessStories.css'
+import { API_URL as API } from '../config'
 
-const API = 'http://localhost:5000/api'
 const DOMAINS = ['All', 'Technology', 'Healthcare', 'Business', 'Creative', 'Education', 'Engineering', 'Science', 'Social Services', 'Finance', 'Marketing']
 
 function SuccessStories() {

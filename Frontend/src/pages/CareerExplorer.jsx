@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { PageLoader } from '../components/Loader'
 import './CareerExplorer.css'
+import { API_URL } from '../config'
 
 const CATEGORIES = ['All', 'Technology', 'Healthcare', 'Business', 'Creative', 'Education', 'Engineering', 'Science', 'Social Services']
 
@@ -27,7 +28,7 @@ function CareerExplorer() {
 
   const fetchCareers = async (token) => {
     try {
-      const res = await fetch('http://localhost:5000/api/careers', {
+      const res = await fetch(`${API_URL}/careers`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (!res.ok) throw new Error('Failed')
@@ -44,7 +45,7 @@ function CareerExplorer() {
   const toggleBookmark = async (careerId) => {
     const token = localStorage.getItem('token')
     try {
-      await fetch(`http://localhost:5000/api/bookmarks/${careerId}`, {
+      await fetch(`${API_URL}/bookmarks/${careerId}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       })

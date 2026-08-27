@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Spinner } from '../components/Loader'
 import './Auth.css'
+import { API_URL } from '../config'
 
 function ForgotPassword() {
   const navigate = useNavigate()
@@ -17,7 +18,7 @@ function ForgotPassword() {
     setSuccess('')
 
     try {
-      const res = await fetch('http://localhost:5000/api/password/forgot', {
+      const res = await fetch(`${API_URL}/password/forgot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })

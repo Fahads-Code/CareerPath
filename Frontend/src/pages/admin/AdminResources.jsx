@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Spinner } from '../../components/Loader'
-
-const API = 'http://localhost:5000/api'
+import { API_URL as API } from '../../config'
 const TYPES = ['video', 'podcast', 'explainer']
 const CATEGORIES = ['Technology', 'Healthcare', 'Business', 'Creative', 'Education', 'Engineering', 'Science', 'Social Services', 'General']
 const EMPTY_FORM = { title: '', type: 'video', category: 'Technology', description: '', url: '', thumbnail: '', duration: '', transcript: '', tags: '' }

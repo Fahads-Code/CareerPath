@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Spinner } from '../../components/Loader'
-
-const API = 'http://localhost:5000/api'
+import { API_URL as API } from '../../config'
 const CATEGORIES = ['Technology', 'Healthcare', 'Business', 'Creative', 'Education', 'Engineering', 'Science', 'Social Services']
 const EMPTY_FORM = { title: '', category: 'Technology', description: '', salaryRange: '', demandLevel: 'Medium', skillsRequired: '', icon: '', trending: false, avgRating: 4.0 }
 

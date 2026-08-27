@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { PageLoader } from '../components/Loader'
 import './CareerDetail.css'
+import { API_URL } from '../config'
 
 function CareerDetail() {
   const navigate = useNavigate()
@@ -30,7 +31,7 @@ function CareerDetail() {
 
   const fetchCareer = async (token) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/careers/${id}`, {
+      const res = await fetch(`${API_URL}/careers/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (!res.ok) throw new Error('Not found')
@@ -45,7 +46,7 @@ function CareerDetail() {
 
   const logView = async (token) => {
     try {
-      await fetch(`http://localhost:5000/api/careers/${id}/view`, {
+      await fetch(`${API_URL}/careers/${id}/view`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       })
@@ -55,7 +56,7 @@ function CareerDetail() {
   const toggleBookmark = async () => {
     const token = localStorage.getItem('token')
     try {
-      const res = await fetch(`http://localhost:5000/api/bookmarks/${id}`, {
+      const res = await fetch(`${API_URL}/bookmarks/${id}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       })

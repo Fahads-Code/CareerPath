@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { PageLoader } from '../components/Loader'
 import './Dashboard.css'
+import { API_URL } from '../config'
 
 function Dashboard() {
   const navigate = useNavigate()
@@ -22,7 +23,7 @@ function Dashboard() {
 
   const fetchDashboard = async (token) => {
     try {
-      const res = await fetch('http://localhost:5000/api/dashboard', {
+      const res = await fetch(`${API_URL}/dashboard`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (!res.ok) throw new Error('Failed')
@@ -38,7 +39,7 @@ function Dashboard() {
 
   const fetchMyFeedback = async (token) => {
     try {
-      const res = await fetch('http://localhost:5000/api/feedback/my-feedback', {
+      const res = await fetch(`${API_URL}/feedback/my-feedback`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       if (res.ok) {
@@ -51,7 +52,7 @@ function Dashboard() {
   const toggleBookmark = async (careerId) => {
     const token = localStorage.getItem('token')
     try {
-      await fetch(`http://localhost:5000/api/bookmarks/${careerId}`, {
+      await fetch(`${API_URL}/bookmarks/${careerId}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` }
       })
@@ -75,7 +76,7 @@ function Dashboard() {
     setFbError('')
     try {
       const token = localStorage.getItem('token')
-      const res = await fetch('http://localhost:5000/api/feedback', {
+      const res = await fetch(`${API_URL}/feedback`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ ...fbForm, type: 'feedback' })

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Spinner } from '../../components/Loader'
-
-const API = 'http://localhost:5000/api'
+import { API_URL as API } from '../../config'
 const STATUSES = { new: 'New', under_review: 'Under Review', responded: 'Responded', resolved: 'Resolved' }
 const CATEGORIES = { general: 'General', bug_report: 'Bug Report', feature_request: 'Feature Request', complaint: 'Complaint' }
 const PRIORITIES = { low: 'Low', medium: 'Medium', high: 'High' }
